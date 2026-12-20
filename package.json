@@ -1,0 +1,52 @@
+{
+  "name": "opencode-claude-style",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Claude-style charcoal theme and TUI sidebar for OpenCode V2",
+  "license": "MIT",
+  "homepage": "https://github.com/weiguangzhao1990/opencode-claude-style#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/weiguangzhao1990/opencode-claude-style.git"
+  },
+  "bugs": {
+    "url": "https://github.com/weiguangzhao1990/opencode-claude-style/issues"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "opencode-v2",
+    "tui",
+    "theme",
+    "claude-style"
+  ],
+  "exports": {
+    ".": "./index.ts",
+    "./tui": "./tui.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "check:theme": "bun run scripts/check-theme.ts",
+    "check": "bun run check:theme && bun run typecheck && bun test",
+    "migrate:theme": "bun run scripts/migrate-theme.ts"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.5.1"
+  },
+  "peerDependencies": {
+    "@opentui/core": ">=0.8.0",
+    "@opentui/solid": ">=0.8.0",
+    "solid-js": ">=1.9.0"
+  },
+  "devDependencies": {
+    "@opencode/client": "2.5.1",
+    "@opencode/theme": "2.5.1",
+    "@opentui/core": "0.9.13",
+    "@opentui/solid": "0.9.13",
+    "@types/bun": "latest",
+    "solid-js": "1.9.17",
+    "typescript": "^5.9.3"
+  }
+}

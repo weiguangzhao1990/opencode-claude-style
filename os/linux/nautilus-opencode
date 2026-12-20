@@ -1,0 +1,27 @@
+#!/bin/sh
+# Nautilus script: right-click -> Scripts -> Open in OpenCode.
+set -eu
+
+target=$(printf '%s\n' "${NAUTILUS_SCRIPT_SELECTED_FILE_PATHS:-$PWD}" | sed -n '1p')
+[ -n "$target" ] || target=$PWD
+
+if ! command -v opencode-here >/dev/null 2>&1; then
+    if command -v zenity >/dev/null 2>&1; then
+        zenity --error --text="opencode-here is not on PATH. Install it in ~/.local/bin."
+    fi
+    exit 1
+fi
+
+term=$(command -v x-terminal-emulator || command -v gnome-terminal || command -v konsole || command -v xfce4-terminal || command -v xterm || true)
+if [ -z "$term" ]; then
+    exit 1
+fi
+
+case "$(basename "$term")" in
+    gnome-terminal)
+        exec "$term" -- opencode-here "$target"
+        ;;
+    *)
+        exec "$term" -e opencode-here "$target"
+        ;;
+esac

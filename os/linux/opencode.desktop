@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Open in OpenCode
+Comment=Launch OpenCode in this folder
+Exec=opencode-here %f
+Icon=utilities-terminal
+Terminal=true
+Categories=Development;
+MimeType=inode/directory;

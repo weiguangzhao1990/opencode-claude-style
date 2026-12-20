@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=KonqPopupMenu/Plugin
+MimeType=all/allfiles;inode/directory;
+Actions=openInOpenCode;
+X-KDE-Priority=TopLevel
+
+[Desktop Action openInOpenCode]
+Name=Open in OpenCode
+Icon=utilities-terminal
+Exec=opencode-here %f

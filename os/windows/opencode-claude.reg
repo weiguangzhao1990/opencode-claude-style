@@ -1,0 +1,26 @@
+Windows Registry Editor Version 5.00
+
+; Portable Explorer integration. Requires `opencode` to be on PATH.
+; The PowerShell installer is preferred because it uses an absolute launcher
+; path and prefers Windows Terminal.
+
+[HKEY_CURRENT_USER\Software\Classes\*\shell\OpenCode]
+@="Open in OpenCode"
+"Position"="top"
+
+[HKEY_CURRENT_USER\Software\Classes\*\shell\OpenCode\command]
+@="cmd.exe /c start \"OpenCode\" /D \"%W\" opencode"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\OpenCode]
+@="Open in OpenCode"
+"Position"="top"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\OpenCode\command]
+@="cmd.exe /c start \"OpenCode\" /D \"%V\" opencode"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\OpenCode]
+@="Open in OpenCode"
+"Position"="top"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\OpenCode\command]
+@="cmd.exe /c start \"OpenCode\" /D \"%V\" opencode"

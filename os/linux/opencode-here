@@ -1,0 +1,14 @@
+#!/bin/sh
+# Launch OpenCode in a folder, or in the folder of the given file.
+set -eu
+
+target=${1:-$PWD}
+
+if [ -d "$target" ]; then
+    dir=$target
+else
+    dir=$(dirname "$target")
+fi
+
+cd "$dir" || exit 1
+exec opencode
